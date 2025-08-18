@@ -1,0 +1,289 @@
+html{
+  background-color: #000000;
+  scroll-behavior: smooth;
+}
+
+body{
+  margin: 0;
+
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+body.visible {
+  opacity: 1;
+}
+
+
+ header {
+            background-color: #000000;
+            padding: 1rem 2rem;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            margin-left: 310px;
+            justify-content: flex-start
+        }
+        
+        .Logo{
+            width: 230px;
+            height: 80px;
+            cursor: pointer;
+
+            
+        }
+
+      
+        .nav-links2 {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            padding: 0;
+            
+            line-height: 5;
+        }
+
+        .nav-links2 li{
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .nav-links2 li a {
+            color: white;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links2 li a:hover {
+            color: #3d3b3b;
+        }
+        
+.updateText{
+  color: rgb(255, 255, 255);
+
+  text-shadow: 
+    0 0 7px #fff,  
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px rgb(255, 255, 255),  
+    0 0 82px rgb(255, 255, 255),
+    0 0 92px rgb(255, 255, 255),
+    0 0 102px rgb(252, 255, 254),
+    0 0 151px rgb(255, 255, 255);
+}
+
+
+
+
+ /* first section */
+.SectionWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 0 6%;
+}
+
+.Secondgif {
+  width: 72%; /* make it wider so scrolling looks natural */
+  overflow: hidden;
+  position: relative;
+}
+
+.title {
+  font-size: 50px;
+  margin: 30px 0;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.images2 {
+  display: flex;
+  flex-wrap: nowrap; 
+  overflow: hidden; 
+  white-space: nowrap; /* keep items in one line */
+  position: relative;
+}
+
+.image-track {
+  display: flex;
+  gap: 10px;
+  animation: scrollLeft 20s linear infinite; /* <-- speed control */
+}
+
+
+.Secondgif .images2 img {
+  border-radius: 8px; 
+  height: 200px;
+  margin: 0 15px;
+  display: inline-block;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+
+.images2:hover img {
+  opacity: 0.4;
+}
+
+.images2 img:hover {
+  opacity: 1;
+}
+
+/* Keyframes for scrolling */
+@keyframes scrollLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%); /* shift by half because we duplicated */
+  }
+}
+
+
+
+
+ /* SERIES */
+.SERIES {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.SERIESIMAGES {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 6px; /* 2px vertical | 8px horizontal */
+  align-content: flex-start;
+  margin: 0 auto;
+  padding: 1px;
+
+
+  overflow-y: auto;
+  max-width: 70%;
+  max-height: 460px;
+
+  cursor: pointer;
+}
+
+.SERIESIMAGES::-webkit-scrollbar {
+  display: none;
+}
+
+.SERIESIMAGES img {
+  width: 300px;
+  height: 150px; /* Updated to your requested height */
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+/* Hover effects */
+.SERIESIMAGES:hover img {
+  opacity: 0.4;
+}
+
+.SERIESIMAGES img:hover {
+  opacity: 1;
+}
+
+/* Title styling to match */
+.SERIES_title {
+  font-size: 50px; 
+  margin: 30px 340;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  margin: 40 1020 10px 0;
+  text-align: center;
+}
+
+
+
+ /* COMING SOON */
+
+.COMINGSOON {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 6px; /* 2px vertical | 8px horizontal */
+  align-content: flex-start;
+  margin: 0 auto;
+  max-width: 70%;
+  overflow-y: auto;
+  padding: 1px;
+  
+}
+
+
+
+.COMINGSOON img {
+  width: 300px;
+  height: 250px; /* Updated to your requested height */
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0;
+
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+/* Hover effects */
+.COMINGSOON:hover img {
+  opacity: 0.4;
+}
+
+.COMINGSOON img:hover {
+  opacity: 1;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Title styling to match */
+.COMINGSOON_title {
+   font-size: 50px; 
+  margin: 30px 340;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  margin: 40 820 10px 0;
+  text-align: center;
+}
+
+
+.faq-section {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+
+    padding-top: 80px;
+    padding-bottom: 40px;
+
+}
+
+.faq-section h2 {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.faq-section p {
+    color: #aaa;
+}
+
+.footer-note {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 0.6rem;
+    color: #aaa;
+}
+
+.copyright {
+    font-size: 0.6rem;
+    margin-top: 10px;
+    color: #777;
+}

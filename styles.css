@@ -1,0 +1,447 @@
+html{
+  background-color: #000000;
+}
+
+body{
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+body.visible {
+  opacity: 1;
+}
+
+ /* navbar */
+.navbar{
+  display: flex;
+  width: 100%;
+  height: 50px;  
+  justify-content: center;
+  background: linear-gradient(90deg, #111 0%, #222 50%, #111 100%);
+}
+
+.nav-links p {
+  font-family: 'Courier New', monospace;
+}
+
+.updateText{
+  color: rgb(255, 255, 255);
+
+  text-shadow: 
+    0 0 7px #fff,  /* Inner white glow */
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px rgb(255, 255, 255),  /* Outer colored glow */
+    0 0 82px rgb(255, 255, 255),
+    0 0 92px rgb(255, 255, 255),
+    0 0 102px rgb(252, 255, 254),
+    0 0 151px rgb(255, 255, 255);
+}
+
+
+ /* text and video */
+.logo-section {
+  display: flex; /* tursn select elements into a container. placed in a row by default */
+  align-items: center; /* all child elements are not in the center */
+  justify-content: space-around;
+
+
+  padding: 30px 30px 90px 50px; /* all child elements have space away from top, bottom & left and right. 80 for top & bottom, 60 for left & right */
+  font-family: 'Montserrat', sans-serif;
+}
+
+
+
+
+
+
+.popup1 {
+  display: flex;
+  justify-content: center; /* horizontal center */
+  width: 100%;             /* ensure container takes full width */
+}
+
+/* slide-in wrapper for scroll animation */
+.slide-in {
+  opacity: 0;
+  transform: translateX(-200px); /* start further left for visible effect */
+  transition: opacity 2s ease-out, transform 2s ease-out;
+  display: flex;           /* ensures child (img) aligns inside */
+  justify-content: center; 
+}
+
+.slide-in.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* image hover */
+.popup1 img {
+  max-width: 60%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.popup1 img:hover {
+  transform: scale(0.97);
+}
+
+
+
+
+.Secondgif h2.title {
+  color: white;
+  font-weight: 510;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+
+  font-weight: 600;
+  font-size: 3.5rem;
+  margin-bottom: 30px;
+
+
+  animation: autoShowAnimation both;
+  animation-timeline: view(10% 5%);
+}
+
+@keyframes autoShowAnimation {
+  from{
+    opacity: 0;
+    scale: 0.4
+  }
+  to{
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.images2{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 5px;         /* This now only affects horizontal gap */
+  height: 400px;
+  max-width: 70%; 
+  margin: 0 auto;   /* center the row */
+  overflow-y: auto; /* enable vertical scrolling */
+}
+
+
+.images2.visible {
+  /* animation end state */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.images2::-webkit-scrollbar {
+  display: none;          
+}
+
+.images2 img{
+  width: 280px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: -0.90px 0; /* puts space in between top and botton gaps */
+  cursor: pointer;
+
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.images2:hover img {
+  opacity: 0.6;
+}
+
+.images2 img:hover {
+  opacity: 1;
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 1.6s ease-out;
+}
+
+/* when revealed */
+.slide-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+
+
+.lowerSection{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  
+  align-items: center;
+  gap: 0;
+}
+
+
+.animation{
+  /* animation start state */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 3s ease, transform 3s ease;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.animation.visible {
+  /* animation end state */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+.lowerSection p{
+  color: #ffffff;
+  font-family: "Roboto";
+  text-align: center;
+  font-size: 14px;
+  font-weight: 450;
+
+}
+
+
+/* number counter */
+.title2{
+  text-align: center;
+  margin: 1em;
+}
+
+.counters {
+  padding: 1em 1em;
+  background: #000000;
+  color: #7df37d;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.counters > div {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4em 2em;
+}
+
+
+.counter{
+  position: relative;
+}
+
+.counter h1{
+  font-size: 2.6em;
+  margin-bottom: 0.5em;
+  font-weight: 500;
+}
+
+.counter p{
+  font-size: 0.9em;
+  letter-spacing: 1px;
+  font-weight: normal;
+}
+
+.counter:not(:last-child)::before{
+  content: "";
+  background: #fff;
+  position: absolute;
+  width: 2px;
+  height: 3em;
+  top: 50%;
+  transform: translateY(-50%);
+  right: -1em;
+}
+
+
+@media screen and 
+(max-width: 900px) and (min-width: 501px) {
+  .counters > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .counter:nth-child(2)::before {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .counters > div {
+    grid-template-columns: 1fr;
+    row-gap: 5em;
+  }
+  .counter:not(:last-child)::before {
+    width: 90%;
+    height: 2px;
+    top: initial;
+    right: initial;
+    bottom: -3em;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.lowerSection img{
+  width: 80%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+
+
+
+
+/* who are we section */
+.whoAreWe{
+  display: flex;
+  flex-direction: column; 
+  align-content: center;
+  justify-content: center;
+  text-align: center;  
+
+  animation: autoShowAnimation both;
+  animation-timeline: view(10% 5%);
+}
+
+.whoAreWe h3{
+  font-size: 45px;
+  font-weight: 800;
+  line-height: 0.5;
+  color: white;
+  font-family: "Roboto";
+}
+
+
+.whoAreWe p{
+  color: white;
+  font-family: "Roboto";
+  font-size: 15px;
+  font-weight: 500px;
+  
+  line-height: 1.6; 
+  max-width: 900px;
+  margin: 0 auto;
+
+  
+  
+}
+
+
+@keyframes autoShowAnimation {
+  from{
+    opacity: 0;
+    scale: 0.9
+  }
+  to{
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+
+
+
+/* FAQ Section */
+.faq-section {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+
+    padding-top: 80px;
+    padding-bottom: 40px;
+
+    animation: autoShowAnimation both;
+    animation-timeline: view(60% 5%);
+}
+
+.faq-section.visible {
+  /* animation end state */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.section-title {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-align: left;
+    color: #fff;
+}
+
+.faq-container {
+    margin-bottom: 40px;
+}
+
+.faq-item {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 15px 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-question:hover {
+    color: #f0f0f0;
+}
+
+.faq-question::after {
+    content: '+';
+    font-size: 1.5rem;
+}
+
+.faq-question.active::after {
+    content: '-';
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 10px;
+}
+
+.faq-answer p {
+    padding: 10px 0 20px;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.footer-note {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 0.6rem;
+    color: #aaa;
+}
+
+.copyright {
+    font-size: 0.6rem;
+    margin-top: 10px;
+    color: #777;
+}
