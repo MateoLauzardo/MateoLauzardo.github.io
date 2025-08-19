@@ -1,9 +1,3 @@
-const dropArea = document.getElementById("drop-area");
-const inputFile = document.getElementById("inputFile");
-const imgView = document.getElementById("img-view");
-
-
-
 
     // When the page fully loads, add the "visible" class
     window.addEventListener('load', () => {
@@ -11,14 +5,19 @@ const imgView = document.getElementById("img-view");
   });
   
 
+//---------------------------------------------------------------
 
 document.addEventListener('DOMContentLoaded', () => {
-    const counters = document.querySelectorAll(".counter span");
-    const container = document.querySelector(".counters");
+
+    const counters = document.querySelectorAll(".counter span"); // grabs all counter spans so we can animate 
+    const container = document.querySelector(".counters"); //grabs the div which all counters are within
+
     let activated = false;
     const animationDuration = 85000;
 
+    //The Counting Animation
     function animateCounter(counter) {
+      
         const target = parseInt(counter.dataset.count);
         const startTime = performance.now();
         
@@ -37,10 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Trigger
+    //Trigger
     function handleScroll() {
         const rect = container.getBoundingClientRect();
-        const triggerPoint = window.innerHeight / 1.4; 
+        const triggerPoint = window.innerHeight / 1; 
         
         if (rect.top < triggerPoint && rect.bottom > 0 && !activated) {
             counters.forEach(counter => {
@@ -57,7 +56,27 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         requestAnimationFrame(handleScroll);
     }, { passive: true });
+
 });
+
+//---------------------------------------------------------------
+
+
+
+// image2
+const images2 = document.querySelector('.images2');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      images2.classList.add('visible'); // triggers your CSS transition
+      
+    }
+  });
+}, { threshold: 0.80 }); // 10% of element visible
+
+observer.observe(images2);
+
 
 
 
@@ -89,31 +108,6 @@ document.querySelectorAll('.faq-question').forEach(question => {
         }
     });
 });
-
-
-
-
-
-
-// image2
-const images2 = document.querySelector('.images2');
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      images2.classList.add('visible'); // triggers your CSS transition
-      
-    }
-  });
-}, { threshold: 0.80 }); // 10% of element visible
-
-observer.observe(images2);
-
-
-
-
-
-
 
 // bottom section
 document.addEventListener("DOMContentLoaded", () => {

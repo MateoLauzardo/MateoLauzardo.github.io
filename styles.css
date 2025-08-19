@@ -3,7 +3,7 @@ html{
 }
 
 body{
-  margin: 0;
+  margin: 0;  /* top, bottom, left and right all 0 (allows navbar to have 0 spacing on top)*/
   opacity: 0;
   transition: opacity 1.5s ease-in-out;
 }
@@ -12,7 +12,9 @@ body.visible {
   opacity: 1;
 }
 
- /* navbar */
+/* -------------------------------------------------------------------- */
+
+/* navbar */
 .navbar{
   display: flex;
   width: 100%;
@@ -39,27 +41,32 @@ body.visible {
     0 0 151px rgb(255, 255, 255);
 }
 
+/* -------------------------------------------------------------------- */
 
  /* text and video */
 .logo-section {
-  display: flex; /* tursn select elements into a container. placed in a row by default */
-  align-items: center; /* all child elements are not in the center */
-  justify-content: space-around;
+  display: flex; 
+  justify-content: space-around; /* space around each element */
 
 
   padding: 30px 30px 90px 50px; /* all child elements have space away from top, bottom & left and right. 80 for top & bottom, 60 for left & right */
   font-family: 'Montserrat', sans-serif;
 }
 
+.logo-section iframe{
+  width: 1150px;
+  height: 800px;
+}
 
 
+/* -------------------------------------------------------------------- */
 
 
-
+/* popup image . the whole section */
 .popup1 {
   display: flex;
-  justify-content: center; /* horizontal center */
-  width: 100%;             /* ensure container takes full width */
+  justify-content: center; 
+  width: 100%;            
 }
 
 /* slide-in wrapper for scroll animation */
@@ -91,8 +98,9 @@ body.visible {
 }
 
 
+/* -------------------------------------------------------------------- */
 
-
+/* second gif section */
 .Secondgif h2.title {
   color: white;
   font-weight: 510;
@@ -119,6 +127,7 @@ body.visible {
   }
 }
 
+
 .images2{
   display: flex;
   justify-content: center;
@@ -131,26 +140,17 @@ body.visible {
   overflow-y: auto; /* enable vertical scrolling */
 }
 
-
-.images2.visible {
-  /* animation end state */
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
 .images2::-webkit-scrollbar {
   display: none;          
 }
 
-.images2 img{
+
+.images2 img {
   width: 280px;
   height: 200px;
   object-fit: cover;
   border-radius: 8px;
-  margin: -0.90px 0; /* puts space in between top and botton gaps */
   cursor: pointer;
-
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
@@ -160,6 +160,13 @@ body.visible {
 
 .images2 img:hover {
   opacity: 1;
+}
+
+
+.images2.visible {
+  /* animation end state */
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .slide-up {
@@ -175,8 +182,7 @@ body.visible {
 }
 
 
-
-
+/* -------------------------------------------------------------------- */
 
 
 .lowerSection{
@@ -184,9 +190,15 @@ body.visible {
   flex-direction: column;
   justify-content: center;  
   align-items: center;
-  gap: 0;
 }
 
+.lowerSection p{
+  color: #ffffff;
+  font-family: "Roboto";
+  text-align: center;
+  font-size: 14px;
+  font-weight: 450;
+}
 
 .animation{
   /* animation start state */
@@ -206,32 +218,16 @@ body.visible {
 }
 
 
-
-.lowerSection p{
-  color: #ffffff;
-  font-family: "Roboto";
-  text-align: center;
-  font-size: 14px;
-  font-weight: 450;
-
-}
-
-
-/* number counter */
-.title2{
-  text-align: center;
-  margin: 1em;
-}
-
 .counters {
-  padding: 1em 1em;
+  padding: 1em 1em;   /* spacing 1em for top, bottom, left, and right */
   background: #000000;
   color: #7df37d;
   text-align: center;
-  font-family: Arial, sans-serif;
+  font-family: "Roboto";
+
 }
 
-.counters > div {
+.counters > div { /* effects the wrapper div that contains the 3 counters, */
   max-width: 900px;
   margin: 0 auto;
   display: grid;
@@ -294,16 +290,14 @@ body.visible {
   }
 }
 
-.lowerSection img{
+.compat-image {
   width: 80%;
   object-fit: cover;
   border-radius: 8px;
 }
 
 
-
-
-
+/* -------------------------------------------------------------------- */
 
 /* who are we section */
 .whoAreWe{
@@ -353,19 +347,17 @@ body.visible {
 }
 
 
-
+/* -------------------------------------------------------------------- */
 
 /* FAQ Section */
 .faq-section {
     max-width: 800px;
-    margin: 20px auto;
-    padding: 0 20px;
+    margin: 20px auto; /* controls the space outside the element's border (put everything in the middle)*/
+    padding: 80px 20px 40px 20px; /* controls the space inside the element's border */ 
     color: white;
     font-family: 'Montserrat', sans-serif;
 
-    padding-top: 80px;
-    padding-bottom: 40px;
-
+  
     animation: autoShowAnimation both;
     animation-timeline: view(60% 5%);
 }
@@ -380,7 +372,6 @@ body.visible {
 .section-title {
     font-size: 1.2rem;
     margin-bottom: 30px;
-    text-align: left;
     color: #fff;
 }
 
@@ -405,10 +396,14 @@ body.visible {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    transition: color 0.3s ease;
 }
 
 .faq-question:hover {
-    color: #f0f0f0;
+    color: #f0f0f048;
+
+    
 }
 
 .faq-question::after {

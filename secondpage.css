@@ -15,17 +15,14 @@ body.visible {
 }
 
 
- header {
-            background-color: #000000;
-            padding: 1rem 2rem;
-            top: 0;
-            z-index: 100;
+        header {
+          background-color: #000000;
+          padding: 1rem 2rem;
         }
         
         nav {
             display: flex;
             margin-left: 310px;
-            justify-content: flex-start
         }
         
         .Logo{
@@ -64,22 +61,9 @@ body.visible {
             color: #3d3b3b;
         }
         
-.updateText{
-  color: rgb(255, 255, 255);
-
-  text-shadow: 
-    0 0 7px #fff,  
-    0 0 10px #fff,
-    0 0 21px #fff,
-    0 0 42px rgb(255, 255, 255),  
-    0 0 82px rgb(255, 255, 255),
-    0 0 92px rgb(255, 255, 255),
-    0 0 102px rgb(252, 255, 254),
-    0 0 151px rgb(255, 255, 255);
-}
 
 
-
+ /* ------------------------------------------------------------------------- */
 
  /* first section */
 .SectionWrapper {
@@ -88,11 +72,11 @@ body.visible {
   gap: 25px;
   padding: 0 6%;
 }
-
+  
 .Secondgif {
   width: 72%; /* make it wider so scrolling looks natural */
   overflow: hidden;
-  position: relative;
+  position: relative; /* It lets you move an element from its normal spot while keeping the space it originally occupied empty. */
 }
 
 .title {
@@ -104,16 +88,8 @@ body.visible {
 
 .images2 {
   display: flex;
-  flex-wrap: nowrap; 
   overflow: hidden; 
-  white-space: nowrap; /* keep items in one line */
   position: relative;
-}
-
-.image-track {
-  display: flex;
-  gap: 10px;
-  animation: scrollLeft 20s linear infinite; /* <-- speed control */
 }
 
 
@@ -134,17 +110,8 @@ body.visible {
   opacity: 1;
 }
 
-/* Keyframes for scrolling */
-@keyframes scrollLeft {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%); /* shift by half because we duplicated */
-  }
-}
 
-
+ /* ------------------------------------------------------------------------- */
 
 
  /* SERIES */
@@ -204,6 +171,8 @@ body.visible {
 }
 
 
+
+ /* ------------------------------------------------------------------------- */
 
  /* COMING SOON */
 
